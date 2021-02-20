@@ -1,11 +1,14 @@
 import { ItemSlider } from '../interfaces/item.slider'
 import { slider_template } from '../templates/slider.template'
 
+
 export class Slider extends HTMLElement {
     private content?: Node
     private template: HTMLTemplateElement
     private root: ShadowRoot
-    private listItems: Array<ItemSlider>;
+    private listItems: Array<ItemSlider>
+    private interval?: any
+    private timer: number = 1000
 
     constructor() {
         super();
@@ -15,7 +18,7 @@ export class Slider extends HTMLElement {
     }
 
     static get observedAttributes() {
-        return ['content']
+        return ['content', 'timer']
     }
 
     connectedCallback() {
@@ -44,11 +47,38 @@ export class Slider extends HTMLElement {
     }
 
     prepareSlides() {
-        const items: NodeListOf<HTMLDivElement> = this.root.querySelectorAll('.item');
-        for (const item of items) {
-            item.hidden = true;
+        const items: NodeListOf<HTMLDivElement> = this.root.querySelectorAll('.item')
+        this.activeSlide(items, 0)
+
+        this.startInterval(items);
+    }
+
+    startInterval(items: NodeListOf<HTMLDivElement>) {
+        if (this.interval) {
+            clearInterval(this.interval)
+            this.interval = undefined
         }
-        console.log(items);
+
+        let position = 0;
+
+        this.interval = setInterval(() => {
+            position = (position < items.length - 1) ? position + 1 : 0
+            this.activeSlide(items, position)
+        }, this.timer);
+    }
+
+    activeSlide(items: NodeListOf<HTMLDivElement>, itemShow: number) {
+        for (let position = 0; position < items.length; position++) {
+            if (position === itemShow) {
+                items[position].classList.add('active')
+                items[position].hidden = false
+            } else {
+                if (items[position].classList.contains('active')) {
+                    items[position].classList.remove('active')
+                }
+                items[position].hidden = true
+            }
+        }
     }
 
     resetRoot() {
@@ -61,6 +91,12 @@ export class Slider extends HTMLElement {
     }
 
     attributeChangedCallback(attr: any, oldVal: any, newVal: any) {
+        if (attr === 'timer') {
+            if (oldVal !== newVal) {
+                this.timer = parseInt(newVal)
+            }
+        }
+
         if (attr === 'content') {
             if (oldVal !== newVal) {
                 this.listItems = JSON.parse(newVal)
@@ -70,4 +106,4 @@ export class Slider extends HTMLElement {
     }
 }
 
-customElements.define('dumasoft-slider', Slider)
+// customElements.define('dumasoft-slider', Slider)

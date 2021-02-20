@@ -17,10 +17,12 @@ Webcomponent configurable para cargar sliders en las webs de:
 Cuando instalemos este webcomponent en nuestro proyecto debemos añadir la siguiente etiqueta a nuestro código html
 
 ```
-<dumasoft-slider content=""></dumasoft-slider>
+<dumasoft-slider content="" timer="10"></dumasoft-slider>
 ```
 
-El atributo content debe contener una estructura similar a la siguiente:
+El atributo **timer** le indica al slider cada cuantos segundos cambia de diapositiva.
+
+El atributo **content** debe contener una estructura similar a la siguiente:
 
 ```
     [

@@ -1,8 +1,8 @@
 export const slider_template = `
     <style>
         :host {
-            background: #2c313c;
-            padding: 10px;
+            background: #2b2e3b;
+            display: block;
             width: 100%;
         }
         p {

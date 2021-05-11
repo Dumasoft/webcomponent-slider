@@ -141,7 +141,7 @@ export function get_template(item: ItemSlider, type: string): string {
                     <div class="caption">
                         <!--<label>Nouveauté</label>-->
                         <h1>${item.title}</h1>
-                        <a href="#">
+                        <a href="${item.url}">
                             Voir le produit
                         </a>
                     </div>

@@ -1,5 +1,5 @@
 import { ItemSlider } from '../interfaces/item.slider'
-import { slider_template } from '../templates/slider.template'
+import {normal_style, deltagel_style, get_template} from '../templates/slider.template'
 
 
 export class Slider extends HTMLElement {
@@ -9,6 +9,8 @@ export class Slider extends HTMLElement {
     private listItems: Array<ItemSlider>
     private interval?: any
     private timer: number = 1000
+    private loading = false
+    private type = 'normal'
 
     constructor() {
         super();
@@ -18,7 +20,7 @@ export class Slider extends HTMLElement {
     }
 
     static get observedAttributes() {
-        return ['content', 'timer']
+        return ['content', 'timer', 'loading', 'type']
     }
 
     connectedCallback() {
@@ -27,15 +29,14 @@ export class Slider extends HTMLElement {
 
     render() {
         this.resetRoot()
-        let content_template = slider_template
+        let content_template = this.getTemplate()
 
         for (const item of this.listItems) {
-            content_template += `
-                <div class="item">
-                    <img src="${item.image}" alt="${item.title}">
-                    <h1>${item.title}</h1>
-                </div>
-            `
+            content_template += get_template(item, this.type)
+        }
+
+        if (this.type === 'deltagel') {
+            content_template += '<div class="loader"></div>'
         }
 
         this.template.innerHTML = content_template
@@ -46,11 +47,39 @@ export class Slider extends HTMLElement {
         this.prepareSlides();
     }
 
+    getTemplate(): string {
+        switch (this.type) {
+            case 'normal':
+                return normal_style
+            case 'deltagel':
+                return deltagel_style
+            default:
+                return ''
+        }
+    }
+
     prepareSlides() {
         const items: NodeListOf<HTMLDivElement> = this.root.querySelectorAll('.item')
-        this.activeSlide(items, 0)
+        const loader = this.root.querySelector('.loader')
 
-        this.startInterval(items);
+
+        if (this.loading) {
+            setTimeout(() => {
+                this.activeSlide(items, 0)
+
+                if (loader) {
+                    const parent = loader.parentNode
+                    if (parent) {
+                        parent.removeChild(loader)
+                    }
+                }
+
+                this.startInterval(items)
+            }, 3000)
+        } else {
+            this.activeSlide(items, 0)
+            this.startInterval(items)
+        }
     }
 
     startInterval(items: NodeListOf<HTMLDivElement>) {
@@ -84,7 +113,6 @@ export class Slider extends HTMLElement {
     resetRoot() {
         if (this.root.childElementCount > 0) {
             for (const element of this.root.children) {
-                console.log(element)
                 element.remove()
             }
         }
@@ -103,7 +131,17 @@ export class Slider extends HTMLElement {
                 this.render()
             }
         }
+
+        if (attr === 'loading') {
+            if (oldVal !== newVal) {
+                this.loading = (newVal === 'true')
+            }
+        }
+
+        if (attr === 'type') {
+            if (oldVal !== newVal) {
+                this.type = newVal
+            }
+        }
     }
 }
-
-// customElements.define('dumasoft-slider', Slider)

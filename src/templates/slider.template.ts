@@ -119,6 +119,7 @@ export const deltagel_style = `
             font-size: 14px;
             font-weight: 700;
             text-transform: uppercase;
+            text-decoration: none;
             padding: 10px 0;
             width: 130px;
             text-align: center;

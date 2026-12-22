@@ -1,18 +1,21 @@
-name: Test dumasoft-slider component
+name: Test dumasoft-slider
 
-on: pull_request
+on:
+  push:
+    branches: [main]
+  pull_request:
+
 jobs:
-  build:
+  test:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v2
-      - name: Use Node.js 12.x
-        uses: actions/setup-node@v1
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
         with:
-          node-version: 12.x
-      - name: npm install, and test
-        run: |
-          npm install
-          npm test
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm test
         env:
           CI: true

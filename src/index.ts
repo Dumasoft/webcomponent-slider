@@ -1,5 +1,10 @@
-import { Slider } from './components/slider'
-export { Slider as default }
+import {Slider} from './components/slider'
+
+export {Slider}
+export {Slider as default}
+export type {ItemSlider} from './interfaces/item.slider'
+export type {SliderTexts} from './texts'
+export {DEFAULT_TEXTS} from './texts'
 
 declare global {
     interface Window {

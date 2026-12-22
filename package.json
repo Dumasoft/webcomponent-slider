@@ -1,7 +1,7 @@
 {
   "name": "dumasoft-slider",
   "version": "1.0.0",
-  "description": "Slider para los proyectos del grupo DumaSoft",
+  "description": "Web component de carrusel accesible y configurable con variables CSS",
   "main": "dist/index.js",
   "type": "module",
   "module": "dist/index.js",
@@ -12,12 +12,11 @@
     "dist"
   ],
   "scripts": {
-    "clean": "rm -rf dist",
-    "lint": "",
-    "prebuild": "npm run clean && npm run lint && mkdir dist",
-    "minify": "uglifyjs --compress --mangle --output dist/index.min.js -- dist/index.js",
-    "build": "tsc && rollup -c && npm run minify",
-    "prepublishOnly": "npm run build",
+    "clean": "rm -rf dist build",
+    "lint": "eslint src --ext .ts",
+    "prebuild": "npm run clean",
+    "build": "tsc && rollup -c",
+    "prepublishOnly": "npm run lint && npm run build",
     "pretest": "npm run build",
     "test": "karma start ./test/karma.config.cjs"
   },
@@ -26,25 +25,41 @@
     "url": "git+https://github.com/Dumasoft/webcomponent-slider.git"
   },
   "keywords": [
-    "slider"
+    "slider",
+    "carousel",
+    "carrusel",
+    "web-component",
+    "custom-element",
+    "accessible",
+    "a11y"
   ],
   "bugs": {
     "url": "https://github.com/Dumasoft/webcomponent-slider/issues"
   },
   "homepage": "https://github.com/Dumasoft/webcomponent-slider#readme",
-  "dependencies": {
-    "@github/prettier-config": "^0.0.4",
-    "chai": "^4.3.0",
-    "eslint": "^7.19.0",
-    "eslint-plugin-github": "^4.1.1",
-    "karma": "^6.1.0",
+  "unpkg": "dist/index.min.js",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./min": "./dist/index.min.js"
+  },
+  "sideEffects": true,
+  "devDependencies": {
+    "@github/prettier-config": "^0.0.6",
+    "@rollup/plugin-terser": "^1.1.0",
+    "chai": "^4.5.0",
+    "eslint": "^8.57.1",
+    "eslint-plugin-github": "^4.10.2",
+    "karma": "^6.4.4",
     "karma-chai": "^0.1.0",
-    "karma-chrome-launcher": "^3.1.0",
+    "karma-chrome-launcher": "^3.2.0",
     "karma-mocha": "^2.0.1",
     "karma-mocha-reporter": "^2.2.5",
-    "minify": "^7.0.2",
-    "mocha": "^8.2.1",
-    "rollup": "^2.38.5",
-    "typescript": "^4.1.5"
+    "mocha": "^10.8.2",
+    "rollup": "^4.71.1",
+    "rollup-plugin-dts": "^6.5.1",
+    "typescript": "^5.9.3"
   }
 }

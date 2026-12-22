@@ -1,23 +1,50 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
     <meta charset="UTF-8">
-    <title>Title</title>
-</head>
-<body>
-
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>dumasoft-slider · ejemplos</title>
     <style>
-        * {
-            padding: 0;
+        body {
             margin: 0;
+            font-family: system-ui, sans-serif;
+        }
+        h1 {
+            margin: 2rem 1.5rem 1rem;
+            font-size: 1.25rem;
+        }
+
+        dumasoft-slider.editorial {
+            --slider-height: clamp(22rem, 62vh, 38rem);
+            --slider-accent: #A21F38;
+            --slider-accent-hover: #7E1629;
+            --slider-font: Georgia, serif;
+        }
+        dumasoft-slider.editorial::part(title) {
+            font-style: italic;
         }
     </style>
-
-
+</head>
+<body>
+    <h1>Diseño por defecto</h1>
     <dumasoft-slider
-            timer="5000"
-            type="normal"
-            content='[{"image": "https://deltagel.fr/media/tortilla.jpg", "title": "Slider 1", "url": ""}, {"image": "https://www.asturebikes.com/wp-content/uploads/2020/03/Paisaje-asturias.jpg", "title": "Slider2", "url": ""}]'>
+        timer="5000"
+        content='[
+            {"image": "https://commons.wikimedia.org/wiki/Special:FilePath/Battle_of_Lepanto_1571.jpg?width=2000", "title": "Lepanto: la última gran batalla de galeras", "label": "Edad Moderna", "url": "#lepanto"},
+            {"image": "https://commons.wikimedia.org/wiki/Special:FilePath/Bayeux_Tapestry_scene57_Harold_death.jpg?width=2000", "title": "Hastings, 1066", "label": "Edad Media", "url": "#hastings"}
+        ]'>
+    </dumasoft-slider>
+
+    <h1>Configurado por el proyecto, con textos en inglés</h1>
+    <dumasoft-slider
+        class="editorial"
+        timer="6000"
+        aria-label="Featured stories"
+        texts='{"previous": "Previous slide", "next": "Next slide", "pause": "Pause", "play": "Play", "goTo": "Go to slide {n}", "readMore": "Read more", "carousel": "carousel", "slide": "slide", "slideLabel": "{n} of {total}", "announce": "Slide {n} of {total}: {title}"}'
+        content='[
+            {"image": "https://commons.wikimedia.org/wiki/Special:FilePath/Bayeux_Tapestry_scene57_Harold_death.jpg?width=2000", "title": "Hastings, 1066", "label": "Middle Ages", "url": "#hastings"},
+            {"image": "https://commons.wikimedia.org/wiki/Special:FilePath/Battle_of_Lepanto_1571.jpg?width=2000", "title": "Lepanto, 1571", "label": "Early modern", "url": "#lepanto", "link_text": "Read the story"}
+        ]'>
     </dumasoft-slider>
 
     <script type="module" src="../dist/index.js"></script>

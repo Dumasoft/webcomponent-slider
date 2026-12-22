@@ -227,6 +227,14 @@ describe('dumasoft-slider', () => {
             assert.equal(animation.effect.getTiming().duration, 1000)
         })
 
+        it('El timer tiene un máximo que setInterval acepta', () => {
+            const element = create_slider()
+            element.setAttribute('timer', '99999999999')
+            const [animation] = element.shadowRoot.querySelector('.progress').getAnimations()
+
+            assert.equal(animation.effect.getTiming().duration, 2147483647)
+        })
+
         it('La barra de progreso se para con el pase', () => {
             const element = create_slider()
             const progress = element.shadowRoot.querySelector('.progress')
@@ -252,6 +260,16 @@ describe('dumasoft-slider', () => {
         it('El texto del enlace de cada diapositiva manda sobre readMore', () => {
             const root = create_slider({}, [{...ITEMS[0], link_text: 'Ver producto'}]).shadowRoot
             assert.include(root.querySelector('.link').textContent, 'Ver producto')
+        })
+
+        it('Solo sustituye los marcadores conocidos', () => {
+            const root = create_slider({texts: JSON.stringify({goTo: '{constructor} {toString} {n}'})}).shadowRoot
+            assert.equal(root.querySelector('.dot').getAttribute('aria-label'), '{constructor} {toString} 1')
+        })
+
+        it('Los textos personalizados no se interpretan como HTML', () => {
+            const element = create_slider({texts: JSON.stringify({readMore: '<img src=x onerror=alert(1)>'})})
+            assert.notExists(element.shadowRoot.querySelector('.link img'))
         })
 
         it('Un texts que no es JSON deja los textos por defecto', () => {

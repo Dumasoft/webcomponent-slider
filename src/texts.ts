@@ -51,5 +51,7 @@ export function parseTexts(value: string | null): SliderTexts {
 }
 
 export function format(template: string, values: Record<string, string | number>): string {
-    return template.replace(/\{(\w+)\}/g, (match, key: string) => (key in values ? String(values[key]) : match))
+    return template.replace(/\{(\w+)\}/g, (match, key: string) =>
+        Object.prototype.hasOwnProperty.call(values, key) ? String(values[key]) : match
+    )
 }

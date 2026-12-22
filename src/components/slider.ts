@@ -7,6 +7,7 @@ import {format, parseTexts, SliderTexts} from '../texts'
 const SWIPE_THRESHOLD = 40
 const MIN_TIMER = 1000
 const DEFAULT_TIMER = 5000
+const MAX_TIMER = 2_147_483_647
 
 let sharedSheet: CSSStyleSheet | undefined
 
@@ -106,7 +107,7 @@ export class Slider extends HTMLElement {
         switch (attr) {
             case 'timer':
                 // Cambiar el tiempo no necesita volver a pintar
-                this.timer = Math.max(parseInt(newVal ?? '', 10) || DEFAULT_TIMER, MIN_TIMER)
+                this.timer = Math.min(Math.max(parseInt(newVal ?? '', 10) || DEFAULT_TIMER, MIN_TIMER), MAX_TIMER)
                 if (this.connected) {
                     this.restartProgress()
                     this.start()

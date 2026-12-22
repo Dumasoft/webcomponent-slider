@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src https:; style-src 'self'; require-trusted-types-for 'script'; trusted-types 'none'">
+    <title>dumasoft-slider · CSP estricta</title>
+</head>
+<body>
+    <dumasoft-slider
+        timer="5000"
+        content='[
+            {"image": "https://commons.wikimedia.org/wiki/Special:FilePath/Battle_of_Lepanto_1571.jpg?width=2000", "title": "Funciona con CSP estricta y Trusted Types", "label": "Seguridad", "url": "#"},
+            {"image": "https://commons.wikimedia.org/wiki/Special:FilePath/Bayeux_Tapestry_scene57_Harold_death.jpg?width=2000", "title": "Sin estilos ni HTML en línea", "url": "#"}
+        ]'>
+    </dumasoft-slider>
+
+    <script type="module" src="../dist/index.js"></script>
+</body>
+</html>

@@ -23,9 +23,8 @@ export function safeUrl(value: unknown): string {
     }
 
     try {
-        const base = new URL(document.baseURI)
-        const {protocol} = new URL(url, base)
-        return SAFE_PROTOCOLS.has(protocol) || (protocol === base.protocol && !hasScheme(url)) ? url : ''
+        const {protocol} = new URL(url, document.baseURI)
+        return SAFE_PROTOCOLS.has(protocol) || (protocol === location.protocol && !hasScheme(url)) ? url : ''
     } catch {
         return ''
     }

@@ -13,7 +13,7 @@
   ],
   "scripts": {
     "clean": "rm -rf dist build",
-    "lint": "eslint src --ext .ts",
+    "lint": "eslint src",
     "prebuild": "npm run clean",
     "build": "tsc && rollup -c",
     "prepublishOnly": "npm run lint && npm run build",
@@ -50,16 +50,17 @@
     "@github/prettier-config": "^0.0.6",
     "@rollup/plugin-terser": "^1.1.0",
     "chai": "^4.5.0",
-    "eslint": "^8.57.1",
-    "eslint-plugin-github": "^4.10.2",
+    "eslint": "^9.39.5",
+    "eslint-plugin-github": "^6.1.2",
     "karma": "^6.4.4",
     "karma-chai": "^0.1.0",
     "karma-chrome-launcher": "^3.2.0",
     "karma-mocha": "^2.0.1",
     "karma-mocha-reporter": "^2.2.5",
-    "mocha": "^10.8.2",
+    "mocha": "^12.0.3",
     "rollup": "^4.71.1",
     "rollup-plugin-dts": "^6.5.1",
-    "typescript": "^5.9.3"
+    "typescript": "^5.9.3",
+    "typescript-eslint": "^8.77.0"
   }
 }
